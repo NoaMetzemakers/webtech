@@ -2,15 +2,142 @@
 
 /* === tokens: a dark board === */
 :root {
+    --oppervlakkleur: hsl(210 30% 10%);
+    --inktkleur: hsl(45 30% 92%);
+    --gedemptkleur: hsl(210 10% 65%);
+    --accentkleur: hsl(45 95% 55%);
+    --lijnkleur: hsl(210 15% 25%);
 
+    --space-xs: 0.25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 2rem;
+    --space-xl: 4rem;
+
+    --text-s: 0.8rem;
+    --text-m: 1rem;
+    --text-l: 1.25rem;
+    --text-xl: 1.563rem;
+    --text-xxl: 1.953rem;
+    --text-xxxl: 2.441rem;
+    
+    --duur: 200ms;
+    --curve: ease-out;
 }
 
 /* === base: header, list, footer at the bottom (4.7) === */
+body{
+    background-color: var(--oppervlakkleur);
+    color: var(--inktkleur);
+    font-family: Atkinson Hyperlegible;
+    min-height: 100svh;
+    padding: var(--space-l);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+}
+
+.naam{
+    font-size: var(--text-s);
+    color: var(--gedemptkleur);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+h1{
+    font-size: var(--text-xxl);
+    font-weight: bold;
+    line-height: 1.1;
+    margin-bottom: var(--space-s);
+    margin-top: var(--space-s);
+}
 
 /* === the live dot: a pseudo-element that pulses (8.4, 8.6) === */
+.live{
+    font-size: var(--text-s);
+    color: var(--accentkleur);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+@keyframes pulseren {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+.live::before {
+    content: "";
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+    margin-right: var(--space-xs);
+    background-color: var(--accentkleur);
+    animation: pulseren 1.5s ease-in-out infinite;
+}
 
 /* === the departures === */
+.vertrekken{
+    margin-top: var(--space-l);
+}
+
+.vertrek{
+    display: grid;
+    grid-template-columns: 6rem 1fr auto;
+    gap: var(--space-m);
+    padding-top: var(--space-m);
+    padding-bottom: var(--space-m);
+    border-bottom: 1px solid var(--lijnkleur);
+}
+
+.tijd{
+    font-size: var(--text-xl);
+    font-weight: bold;
+}
+
+.naar{  font-size: var(--text-l);   }
+
+.status{
+    font-size: var(--text-s);
+    color: var(--gedemptkleur);
+}
 
 /* === the loading ring and the extra departure (8.4) === */
+.vertrokken{    opacity: 0.45;  }
+
+.extra{
+    color: var(--accentkleur);
+    font-weight: bold;
+}
+
+@keyframes draaien {
+    to { transform: rotate(360deg); }
+}
+.laden::before {
+    content: "";
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    border: 3px solid var(--lijnkleur);
+    border-top-color: var(--accentkleur);
+    border-radius: 50%;
+    animation: draaien 1s linear infinite;
+    animation-fill-mode: both;
+}
+
+footer{
+    margin-top: var(--space-l);
+    color: var(--gedemptkleur);
+    font-size: var(--text-s);
+}
 
 /* === reduced motion (8.5) === */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+}
+}

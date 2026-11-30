@@ -2,26 +2,171 @@
 
 /* === tokens: colours, fonts, sizes, and one duration and one curve (8.1) === */
 :root {
+    --oppervlakkleur: hsl(40 30% 96%);
+    --bordkleur: hsl(28 35% 58%);
+    --papierkleur: hsl(50 90% 90%);
+    --accentkleur:  hsl(355 70% 42%);
+    --inktkleur: hsl(25 30% 15%);
+    --gedemptkleur: hsl(25 15% 35%);
 
+    --space-xs: 0.25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 2rem;
+    --space-xl: 4rem;
+
+    --text-s: 0.8rem;
+    --text-m: 1rem;
+    --text-l: 1.25rem;
+    --text-xl: 1.563rem;
+    --text-xxl: 1.953rem;
+    --text-xxxl: 2.441rem;
+
+    --hoeken: 0.5rem;
+
+    --duur: 200ms;
+    --curve: ease-out;
 }
 
 /* === base, header === */
+body{
+    font-family: Atkinson Hyperlegible;
+    line-height: 1.5;
+}
+
+.kop{
+    padding: var(--space-l);
+}
+
+.naam{
+    font-size: var(--text-s);
+    color: var(--gedemptkleur);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+h1{
+    font-size: var(--text-xxl);
+    line-height: 1.1;
+}
+
 
 /* === the board: a grid of notes === */
+.bord{
+    background-color: var(--bordkleur);
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-xl);
+    padding-left: var(--space-l);
+    padding-right: var(--space-l);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--space-l);
+    list-style: none;
+}
+
+.briefje{
+    background-color: var(--papierkleur);
+    margin-top: var(--space-l);
+    padding-left: var(--space-m);
+    padding-right: var(--space-m);
+    margin-bottom: var(--space-m);
+    box-shadow: 0 0.25rem 0.5rem rgb(0 0 0 / 0.2);
+}
+
+h2{
+    font-size: var(--text-l);
+    line-height: 1.3;
+    padding-bottom: var(--space-s);
+}
+
+p{
+    padding-bottom: var(--space-m);
+}
+
+a{
+    color: var(--accentkleur);
+    font-weight: bold;
+}
+
 
 /* === a note: the transition on the base state (8.2); every note turned a little (8.3) === */
-
+.briefje:nth-child(1){
+    transform: rotate(-3deg);
+}
+.briefje:nth-child(2){
+    transform: rotate(2deg);
+}
+.scheef{
+    transform: rotate(5deg);
+}
+.briefje:nth-child(4){
+    transform: rotate(-2deg);
+}
 /* === the pin: a pseudo-element centred on the top edge (8.6, 8.3) === */
+.briefje::before{
+    content: "";
+    background-color: var(--accentkleur);
+    display: inline-block;
+    height: 1rem;
+    width: 1rem;
+    border-radius: 1rem;
+    position: relative;
+    top: 0;
+    left: 50%;
+    transform:translate(-50%, -50%);
+}
+
 
 /* === the stamp: move first, turn second (8.3) === */
+.stempel{
+    position: absolute;
+    top: 0;
+    right: 0;
+    color: var(--papierkleur);
+    background-color: var(--accentkleur);
+    font-size: var(--text-s);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: var(--space-xs) var(--space-s);
+    transform: translate(25%, -50%) rotate(12deg);
+}
+
 
 /* === focus exists on every device: outside the hover query === */
+.briefje:focus-within{
+    transform: rotate(0deg) scale(1.05);
+    box-shadow: 0 0.75rem 1.5rem rgb(0 0 0 / 0.3);
+}
+a:focus{
+    color: var(--inktkleur);
+}
+
 
 /* === hover only where hovering exists (6.9) === */
 @media (hover: hover) {
+    .briefje:hover {
+        transform: rotate(0deg) scale(1.05);
+        box-shadow: 0 0.75rem 1.5rem rgb(0 0 0 / 0.3);
+    }
 
+    .briefje a:hover {
+        color: var(--inktkleur);
+    }
 }
 
 /* === footer === */
-
+footer{
+    padding: var(--space-m) var(--space-l);
+    color: var(--gedemptkleur);
+    font-size: var(--text-s);
+}
 /* === reduced motion (8.5) === */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -1,3 +1,9 @@
+Prompt Labo 8:
+Vul mijn css vanuit onze vorige sessie verder aan met de nieuwe/aangeleerde token eigenschappen en elementen van Labo 8:
+een consistente bewegingslaag met duur- en curvetokens, hover- en
+focusfeedback op alles wat klikbaar is, hooguit één animatie met een verantwoorde aanleiding, en het reduced-motion-blok. 
+
+
 Prompt 2 Labo 7:
 main nav a[href]:hover,
 main nav a[href]:focus
