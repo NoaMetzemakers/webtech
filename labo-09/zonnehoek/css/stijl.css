@@ -2,27 +2,260 @@
 
 /* === tokens === */
 :root {
+    --oppervlak: hsl(45 40% 97%);
+  --inkt: hsl(150 25% 12%);
+  --gedempt: hsl(150 8% 40%);
+  --accent: hsl(150 45% 28%);
+  --lijn: hsl(45 20% 82%);
+  --wit: hsl(0 0% 100%);
+  --vlak: rgb(0 0 0 / 0.3);
+  --schaduw: rgb(0 0 0 / 0.15);
 
+  --font: "Atkinson Hyperlegible", sans-serif;
+  --hoeken: 0.5rem;
+
+  --duur: 200ms;
+  --curve: ease-out;
+
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: 1.25rem;
+  --text-xxl: clamp(2rem, 4vw, 2.75rem);
+
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 3.5rem;
 }
 
 /* === base === */
+body {
+  margin: 0;
+  background-color: var(--oppervlak);
+  color: var(--inkt);
+  font-family: var(--font);
+  font-size: var(--text-m);
+  line-height: 1.6;
+}
 
+:focus-visible {
+  outline: 0.2rem solid var(--accent);
+  outline-offset: 0.2rem;
+}
+
+main {
+  max-width: 44rem;
+  margin-inline: auto;
+  padding-block: var(--space-xl);
+  padding-inline: var(--space-m);
+}
+
+h1 {
+  margin-top: 0;
+  margin-bottom: var(--space-m);
+  font-size: var(--text-xxl);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.lead {
+  margin-top: 0;
+  margin-bottom: var(--space-l);
+  color: var(--gedempt);
+  font-size: var(--text-l);
+  line-height: 1.45;
+}
 /* === the bar and the menu button === */
+.balk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-m);
+  border-bottom: 1px solid var(--lijn);
+}
 
+.naam {
+  margin: 0;
+  font-size: var(--text-l);
+  font-weight: 700;
+}
+
+.menu-knop {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-s) var(--space-m);
+  border: 1px solid var(--lijn);
+  border-radius: var(--hoeken);
+  background-color: transparent;
+  color: var(--inkt);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color var(--duur) var(--curve), border-color var(--duur) var(--curve);
+}
+
+.menu-knop svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+
+.menu-knop:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
 /* === the menu: a popover under the bar on narrow screens (8.8, 8.9) === */
+nav[popover] {
+  inset: 4.5rem var(--space-m) auto;
+  margin: 0;
+  width: auto;
+  padding: var(--space-m);
+  background-color: var(--oppervlak);
+  color: var(--inkt);
+  border: 1px solid var(--lijn);
+  border-radius: var(--hoeken);
+  box-shadow: 0 0.5rem 1.5rem var(--schaduw);
+}
 
+nav[popover]::backdrop {
+  background-color: var(--vlak);
+}
+
+nav[popover] ul {
+  display: grid;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav[popover] a {
+  display: block;
+  padding: var(--space-s);
+  border-radius: var(--hoeken);
+  color: var(--inkt);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color var(--duur) var(--curve), background-color var(--duur) var(--curve);
+}
+
+nav[popover] a:focus-visible {
+  color: var(--accent);
+  background-color: var(--wit);
+}
 /* === the questions: details and summary (8.8), an arrow that turns (8.6) === */
+details {
+  border-bottom: 1px solid var(--lijn);
+}
 
+summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  margin-block: var(--space-m);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  transition: color var(--duur) var(--curve);
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--duur) var(--curve);
+}
+
+details[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+summary:focus-visible {
+  color: var(--accent);
+}
+
+details > p {
+  max-width: 65ch;
+  margin-top: 0;
+  margin-bottom: var(--space-m);
+  padding-left: var(--space-l);
+}
 /* === hover only where hovering exists (6.9) === */
 @media (hover: hover) {
+    .menu-knop:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
 
+    nav[popover] a:hover {
+    color: var(--accent);
+    background-color: var(--wit);
+  }
+
+    summary:hover {
+    color: var(--accent);
+  }
 }
 
 /* === from 48rem: no button, the navigation is a plain row (8.9) === */
 @media (width >= 48rem) {
+    .menu-knop {
+    display: none;
+  }
 
+    nav[popover] {
+    display: block;
+    position: static;
+    inset: auto;
+    padding: 0;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+    nav[popover]::backdrop {
+    display: none;
+  }
+
+    nav[popover] ul {
+    display: flex;
+    flex-direction: row;
+    gap: var(--space-m);
+  }
+
+    nav[popover] a {
+    display: inline-block;
+    padding: var(--space-xs) var(--space-s);
+    background-color: transparent;
+  }
 }
 
 /* === footer === */
-
+footer{
+    padding: var(--space-m);
+    border-top: 1px solid var(--lijn);
+    color: var(--gedempt);
+    font-size: var(--text-s);
+    text-align: center;
+}
 /* === reduced motion (8.5) === */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

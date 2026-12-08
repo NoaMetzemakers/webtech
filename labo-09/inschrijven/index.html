@@ -22,6 +22,74 @@
     <p class="lead">Vul het formulier in. Je krijgt binnen de twee werkdagen een bevestiging.</p>
 
     <!-- your form goes here -->
+     <fieldset>
+    <legend>Wie ben je ?</legend>
+  <div class="veld">
+      <label for="naam">Naam</label>
+      <input type="naam" id="naam" name="naam"
+      autocomplete="naam" required>
+  </div>
+    <div class="veld">
+      <label for="email">E-mailadres</label>
+      <input type="email" id="email" name="email"
+      autocomplete="email" required
+      aria-describedby="email-uitleg">
+  </div>
+  <div class="veld">
+      <label for="telefoon">Telefoon</label>
+      <input type="telefoon" id="telefoon" name="telefoon"
+      autocomplete="telefoon">
+      <p class="hint" id="telefoon-uitleg">
+        Niet verplicht. Alleen als we je dringend moeten bereiken.
+        </p>
+  </div>
+  <div class="veld">
+      <label for="postcode">Postcode</label>
+      <input type="postcode" id="postcode" name="postcode"
+      autocomplete="postcode">
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Welke workshop ?</legend>
+    <label for="onderwerp">Onderwerp</label>
+    <select id="onderwerp" name="onderwerp">
+    <option value="keuze">Kies een workshop</option>
+    <option value="lasersnijden">lasersnijden</option>
+    <option value="3d-printen">3d-printen</option>
+    <option value="solderen">solderen</option>
+    <option value="textiel">textiel</option>
+    </select>
+    <label for="gasten">Aantal deelnemers</label>
+    <input type="number" id="deelnemers" name="deelnemers" min="1" max="4" value="1" required>
+    <p class="hint" id="deelnemers-uitleg">
+        Hoogstens vier per inschrijving.
+        </p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Hoe wil je deelnemen?</legend>
+    <input type="radio" id="nog-geen" name="nog-geen" value="nog-geen">
+    <input type="radio" id="een-beetje" name="een-beetje" value="een-beetje">
+    <input type="radio" id="veel" name="veel" value="veel">
+</fieldset>
+
+<br>
+
+  <label for="opmerking">Opmerkingen of vraag</label>
+  <br>
+  <textarea id="opmerking" name="opmerking" rows="4"></textarea>
+  
+  <br>
+  <br>
+
+  <input type="checkbox" id="akkoord"
+  name="akkoord" value="ja" required>
+  <label for="nieuwsbrief">Ik ga akkoord met het huisreglement</label>
+<br>
+<br>
+<button type="submit">Schrijf je in</button>
+</form>
   </main>
   <footer>
     <p>Maaklab Linkeroever · Blancefloerlaan, Antwerpen · open op woensdag en zaterdag</p>
