@@ -46,8 +46,13 @@ Naam: Noa Metzemakers
 
 ## Thuis: B8.1 (platform-element) en B9.1 (met AI of zonder AI)
 
-Welke route koos je? Welk platform-element gebruikt je site? Wat gebeurt er nog niet met je formulier? Bij de AI-route: prompt en onbewerkte output staan in `site/review/`, en dit corrigeerde ik (met verwijzing naar de sectie of het foutnummer):
+Welke route koos je? 
+    Ik heb voor de AI-route gekozen.
+Welk platform-element gebruikt je site? 
+    Een FAQ gedeelte met <details> en een <summary> in hobby.html
+Wat gebeurt er nog niet met je formulier? De verzending van het formulier kan momenteel niet verwerkt worden er kunnen geen GET,POST,... requests gedaan worden met enkel HTML en CSS.
+Bij de AI-route: prompt en onbewerkte output staan in `site/review/`, en dit corrigeerde ik (met verwijzing naar de sectie of het foutnummer):
 
-1. 
-2. 
-3. 
+1. 9.8: Het LLM maakt een tabel aan met verzonne waardes in de onderste tabel in contact.html
+2. ?
+3. ?

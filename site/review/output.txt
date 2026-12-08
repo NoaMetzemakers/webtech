@@ -1,3 +1,572 @@
+Output Labo 9:
+Hier is een complete uitwerking voor de twee thuisopdrachten op je site:
+
+Platform-element (8.8, 8.9): Een FAQ met <details name="faq"> en <summary> (met draaiende pijl op details[open]) op hobby.html, zodat bezoekers vragen over je zwemtrainingen en doelen kunnen openklappen zonder JavaScript.
+
+Contactpagina contact.html (B9.1, 9.1, 9.6–9.8): Een volledig gelabeld en gevalideerd formulier (met commentaar dat verzending nog niet wordt verwerkt), foutweergave via :user-invalid en :has(), focusring op :focus-visible, accent-color, en een toegankelijke tabel met <caption>, scope en horizontale schuifkader-wrapper.
+
+1. Nieuwe pagina: contact.html
+HTML
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/stijl.css">
+    <title>Contact</title>
+</head>
+<body>
+    <header>
+        <h1>Titel van de site</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="over-mij.html">Over mij</a></li>
+                <li><a href="hobby.html">Mijn hobby</a></li>
+                <li><a href="boodschappen.html">Boodschappenlijst</a></li>
+                <li><a href="contact.html" aria-current="page">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Contact</h2>
+        <p>Heb je een vraag over mijn zwemsport, mijn studie of deze site? Vul het formulier hieronder in.</p>
+
+        <!-- Let op: de verzending van dit formulier wordt nog niet verwerkt (geen server- of JavaScript-verwerking). -->
+        <form action="#" method="post" class="contact-formulier">
+            <div class="veld">
+                <label for="contact-naam">Naam</label>
+                <input type="text" id="contact-naam" name="naam" minlength="2" autocomplete="name" required>
+                <p class="fout">Vul je naam in (minstens 2 tekens).</p>
+            </div>
+
+            <div class="veld">
+                <label for="contact-email">E-mailadres</label>
+                <input type="email" id="contact-email" name="email" autocomplete="email" required>
+                <p class="fout">Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.be.</p>
+            </div>
+
+            <div class="veld">
+                <label for="contact-onderwerp">Onderwerp</label>
+                <select id="contact-onderwerp" name="onderwerp" required>
+                    <option value="">Kies een onderwerp</option>
+                    <option value="zwemmen">Zwemmen en wedstrijden</option>
+                    <option value="studie">Studie Toegepaste Informatica</option>
+                    <option value="anders">Andere vraag</option>
+                </select>
+                <p class="fout">Kies een onderwerp uit de lijst.</p>
+            </div>
+
+            <div class="veld">
+                <label for="contact-bericht">Bericht</label>
+                <textarea id="contact-bericht" name="bericht" rows="4" minlength="10" required></textarea>
+                <p class="fout">Schrijf een bericht van minstens 10 tekens.</p>
+            </div>
+
+            <div class="keuze">
+                <input type="checkbox" id="contact-akkoord" name="akkoord" value="ja" required>
+                <label for="contact-akkoord">Ik begrijp dat dit formulier nog niet automatisch wordt verwerkt.</label>
+            </div>
+
+            <button type="submit">Verstuur bericht</button>
+        </form>
+
+        <section class="tabel-sectie">
+            <h3>Vaste trainingsmomenten</h3>
+            <div class="tabel-wrapper">
+                <table>
+                    <caption>Overzicht vaste zwemblokken</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Dag</th>
+                            <th scope="col">Focus</th>
+                            <th scope="col">Periode</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Maandag</th>
+                            <td>Schoolslag &amp; techniek</td>
+                            <td>Avond</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Woensdag</th>
+                            <td>Wisselslag &amp; uithouding</td>
+                            <td>Namiddag</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Vrijdag</th>
+                            <td>Starts, keerpunten &amp; snelheid</td>
+                            <td>Avond</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Noa Metzemakers</p>
+    </footer>
+</body>
+</html>
+2. Platform-element (<details>) in hobby.html en navigatie-aanvulling
+Voeg in hobby.html (binnen <main>, na de link naar belswim.be) een <details name="zwem-faq">-blok toe, en voeg <li><a href="contact.html">Contact</a></li> toe aan de <header>-navigatie op je pagina's:
+
+HTML
+        <section class="faq-sectie">
+            <h3>Veelgestelde vragen over zwemmen</h3>
+
+            <details name="zwem-faq" open>
+                <summary>Welke slagen zwem je het liefst?</summary>
+                <p>Mijn hoofdsport omvat onder meer de 200 meter schoolslag en de 400 meter wisselslag.</p>
+            </details>
+
+            <details name="zwem-faq">
+                <summary>Wat zijn je volgende sportieve doelen?</summary>
+                <p>Ik werk stap voor stap toe naar deelname aan Europese kampioenschappen, wereldkampioenschappen en de Olympische Spelen.</p>
+            </details>
+
+            <details name="zwem-faq">
+                <summary>Hoe combineer je zwemmen met je studie?</summary>
+                <p>Door vaste trainingsmomenten en studietijd vooraf in te plannen in mijn weekritme.</p>
+            </details>
+        </section>
+3. Bijgewerkte css/stijl.css
+Hieronder staat je stijl.css met behoud van je bestaande tokens en dark mode, aangevuld met de bewegingslaag (--duur, --curve, @media (hover: hover), :focus-visible, prefers-reduced-motion), stijlen voor <details>/<summary>, formuliervalidatie (:user-invalid, :has(:user-invalid), accent-color), knopfeedback en tabelstijl (overflow-x: auto, border-collapse: collapse, scope-koppen).
+
+CSS
+/* === ZELFGEHOSTE LETTERS === */
+@font-face {
+    font-family: "Atkinson";
+    src: url("../fonts/atkinson-hyperlegible-v12-latin-regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Luxurious Roman";
+    src: url("../fonts/luxurious-roman-v10-latin-regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* === TOKENS (B7.1 + B8.1 + B9.1) === */
+:root {
+    color-scheme: light dark;
+
+    /* 5 kleurrollen in hsl (eigen palet) */
+    --color-surface: hsl(210 25% 97%);
+    --color-ink: hsl(218 24% 18%);
+    --color-muted: hsl(215 14% 40%);
+    --color-accent: hsl(218 78% 42%);
+    --color-line: hsl(212 20% 82%);
+
+    /* Aanvullende tokens voor formulier, tabel en oppervlak */
+    --color-field: hsl(0 0% 100%);
+    --color-stripe: hsl(210 22% 94%);
+    --color-fout: hsl(355 72% 42%);
+
+    /* Vorm & typografie */
+    --radius: 0.375rem;
+    --font-body: "Atkinson", system-ui, -apple-system, sans-serif;
+    --font-heading: "Atkinson", system-ui, -apple-system, sans-serif;
+
+    /* Bewegingstokens (B8.1) */
+    --duur: 200ms;
+    --curve: ease-out;
+
+    /* Typografische schaal */
+    --text-s: 0.875rem;
+    --text-m: 1rem;
+    --text-l: 1.25rem;
+    --text-xl: 1.563rem;
+    --text-xxl: clamp(2rem, 4vw, 3rem);
+
+    /* Spacing-schaal */
+    --space-xs: 0.25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 2rem;
+    --space-xl: 3.5rem;
+
+    accent-color: var(--color-accent);
+}
+
+/* === DARK MODE (kleurtokens) === */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-surface: hsl(220 22% 11%);
+        --color-ink: hsl(210 25% 92%);
+        --color-muted: hsl(215 14% 68%);
+        --color-accent: hsl(212 85% 64%);
+        --color-line: hsl(218 18% 24%);
+        --color-field: hsl(220 20% 16%);
+        --color-stripe: hsl(220 20% 14%);
+        --color-fout: hsl(355 85% 68%);
+    }
+}
+
+html {
+    scroll-padding-top: var(--space-xl);
+}
+
+/* === BASIS === */
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-size: var(--text-m);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    margin: 0;
+}
+
+:focus-visible {
+    outline: 0.2rem solid var(--color-accent);
+    outline-offset: 0.2rem;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    color: var(--color-ink);
+    line-height: 1.2;
+    margin-bottom: var(--space-s);
+}
+
+h1 {
+    font-size: var(--text-xxl);
+    margin: 0;
+}
+
+h2 {
+    font-size: var(--text-xl);
+}
+
+h3 {
+    font-size: var(--text-l);
+}
+
+p, ul, ol {
+    margin-bottom: var(--space-m);
+}
+
+small,
+footer {
+    font-size: var(--text-s);
+    color: var(--color-muted);
+}
+
+/* === HEADER & NAVIGATIE === */
+header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-line);
+    padding: var(--space-m) var(--space-l);
+    position: sticky;
+    top: 0;
+}
+
+header h1 {
+    font-size: var(--text-l);
+}
+
+header nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+header nav a {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--color-ink);
+    padding: var(--space-xs) var(--space-s);
+    border-radius: var(--radius);
+    border-bottom: 2px solid transparent;
+    transition: color var(--duur) var(--curve), border-color var(--duur) var(--curve);
+}
+
+header nav a[aria-current="page"] {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+}
+
+/* === INHOUD & LIJSTEN === */
+body > *:not(header):not(footer) {
+    max-width: 50rem;
+    margin-inline: auto;
+    width: 100%;
+    padding-inline: var(--space-l);
+    box-sizing: border-box;
+}
+
+body > h2:first-of-type,
+body > main > h2:first-of-type {
+    margin-top: var(--space-l);
+}
+
+main {
+    flex: 1;
+    padding-bottom: var(--space-l);
+}
+
+main nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+}
+
+main nav a {
+    display: inline-block;
+    padding: var(--space-xs) var(--space-s);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    color: var(--color-ink);
+    text-decoration: none;
+    transition: color var(--duur) var(--curve), border-color var(--duur) var(--curve);
+}
+
+a {
+    color: var(--color-accent);
+    transition: color var(--duur) var(--curve);
+}
+
+/* === PLATFORM-ELEMENT: DETAILS & SUMMARY (8.8) === */
+.faq-sectie {
+    margin-top: var(--space-l);
+}
+
+details {
+    border-bottom: 1px solid var(--color-line);
+}
+
+summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    margin-block: var(--space-m);
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+    transition: color var(--duur) var(--curve);
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::before {
+    content: "";
+    display: inline-block;
+    flex: none;
+    width: 0.5em;
+    height: 0.5em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform var(--duur) var(--curve);
+}
+
+details[open] > summary::before {
+    transform: rotate(45deg);
+}
+
+details > p {
+    max-width: 65ch;
+    margin-top: 0;
+    margin-bottom: var(--space-m);
+    padding-left: var(--space-l);
+}
+
+/* === FORMULIER & VALIDATIE (9.1, 9.6, 9.7) === */
+.contact-formulier {
+    display: grid;
+    gap: var(--space-m);
+    margin-top: var(--space-l);
+}
+
+.veld {
+    display: grid;
+    gap: var(--space-xs);
+}
+
+.veld label {
+    font-weight: 700;
+}
+
+.veld input,
+.veld select,
+.veld textarea {
+    padding: var(--space-s) var(--space-m);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background-color: var(--color-field);
+    color: var(--color-ink);
+    transition: border-color var(--duur) var(--curve);
+}
+
+.keuze {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+}
+
+.keuze input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+}
+
+.fout {
+    display: none;
+    margin: 0;
+    color: var(--color-fout);
+    font-size: var(--text-s);
+}
+
+.veld input:user-invalid,
+.veld select:user-invalid,
+.veld textarea:user-invalid {
+    border-color: var(--color-fout);
+    border-width: 2px;
+}
+
+.veld:has(:user-invalid) > label,
+.veld:has(:user-invalid) > .fout {
+    color: var(--color-fout);
+}
+
+.veld:has(:user-invalid) > .fout {
+    display: block;
+}
+
+button[type="submit"] {
+    justify-self: start;
+    padding: var(--space-s) var(--space-l);
+    border: 0;
+    border-radius: var(--radius);
+    background-color: var(--color-accent);
+    color: var(--color-surface);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color var(--duur) var(--curve), transform var(--duur) var(--curve);
+}
+
+button[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+/* === TABEL (9.8) === */
+.tabel-sectie {
+    margin-top: var(--space-xl);
+}
+
+.tabel-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+caption {
+    padding: var(--space-s) var(--space-m);
+    font-weight: 700;
+    text-align: left;
+    border-bottom: 1px solid var(--color-line);
+}
+
+th,
+td {
+    padding: var(--space-s) var(--space-m);
+    border-bottom: 1px solid var(--color-line);
+}
+
+tbody tr:nth-child(even) {
+    background-color: var(--color-stripe);
+}
+
+tbody tr:last-child th,
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+/* === HOVER ALLEEN WAAR HOVEREN BESTAAT === */
+@media (hover: hover) {
+    header nav a:hover {
+        color: var(--color-accent);
+        border-color: var(--color-accent);
+    }
+
+    main nav a:hover {
+        color: var(--color-accent);
+        border-color: var(--color-accent);
+    }
+
+    a:hover,
+    summary:hover {
+        color: var(--color-ink);
+    }
+
+    button[type="submit"]:hover {
+        opacity: 0.92;
+    }
+}
+
+/* === AFBEELDING === */
+img {
+    display: block;
+    margin-block: var(--space-m) var(--space-l);
+    width: 100%;
+    max-width: 25rem;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-line);
+}
+
+/* === FOOTER === */
+footer {
+    border-top: 1px solid var(--color-line);
+    background-color: var(--color-surface);
+    text-align: center;
+    padding: var(--space-l);
+    margin-top: auto;
+}
+
+/* === REDUCED MOTION (8.5) === */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+
 Output Labo 8:
 /* === ZELFGEHOSTE LETTERS === */
 @font-face {

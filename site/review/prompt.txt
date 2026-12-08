@@ -1,3 +1,390 @@
+Prompt Labo 9:
+Voer deze twee opdrachten op mijn site:
+Eén: het platform-element van B8.1, een FAQ met details , het popover-menu of
+een dialog (8.8, 8.9). Twee: B9.1 uit de syllabus, een contactpagina met een volledig gelabeld
+en gevalideerd formulier in je designsysteem, met de foutweergave van 9.6 en de focusring
+van 9.7, en minstens één zinvolle tabel (9.8). Zet in commentaar bij het formulier wat er nog
+niet gebeurt: de verzending wordt niet verwerkt.
+
+
+Dit zijn de punten in het syllabus:
+8.1: Beweging is feedback
+Waarom bewegen interfaces? Omdat ons brein beweging onvrijwillig registreert. Dat is een kracht en
+tegelijk het hele gevaar. Goed gebruikt beantwoordt beweging vragen die de gebruiker onbewust stelt:
+heeft die knop mijn klik gezien? waar kwam dit paneel vandaan? wat hoort bij wat? Zulke microinteracties maken een interface voelbaar zonder dat iemand ze kan navertellen. Slecht gebruikt is
+beweging een collega die tijdens je werk voortdurend met zijn armen zwaait.
+Drie ontwerpregels scheiden het ene van het andere, en ze zijn streng genoeg om als checklist te
+dienen. Beweging heeft een aanleiding: iets beweegt omdat de gebruiker iets deed of omdat er iets
+verandert, nooit "omdat het kan". Autonome beweging (carrousels die zelf draaien, elementen die bij
+het scrollen komen aanvliegen) moet zich per geval verantwoorden, en verliest die zaak meestal.
+Beweging is kort: micro-interacties leven tussen 150 en 300 milliseconden, lang genoeg om
+waargenomen te worden en kort genoeg om nooit op te wachten. Alles boven een halve seconde is
+een keuze die je moet kunnen uitleggen. Beweging is consistent: dezelfde soort verandering
+beweegt overal hetzelfde. Dat regel je zoals je vorige week kleuren en maten regelde, met tokens: één
+duur en één curve in je tokenblok, in plaats van per element een verzonnen getal.
+:root {
+--duur: 200ms; /* one duration for every micro-interaction */
+--curve: ease-out; /* one easing: leave fast, land softly */
+}
+Eén technische regel maakt het lijstje compleet, voorlopig als vuistregel: animeer bij voorkeur
+transform en opacity. Die twee properties kan de browser vrijwel gratis bewegen. Wie width ,
+height of marges animeert, laat de browser bij elk beeldje de hele layout herrekenen, en dat voel je
+als haperen, vooral op de telefoons waarop je site het vaakst bekeken wordt.
+
+8.8,8.9:
+Nu de tweede helft van het kernmodel, en het meest onderschatte stuk moderne HTML. Drie
+interactiepatronen die het web jarenlang met JavaScript-libraries bouwde (uitklapsecties,
+dialoogvensters, zwevende panelen) zitten inmiddels in het platform, met toetsenbordgedrag en
+toegankelijkheid fabrieksklaar. Voor twee van de drie heb je nul JavaScript nodig; de derde vraagt een
+paar regels die je in blok 3 leert lezen.
+details en summary vormen het uitklappatroon, een accordion in twee elementen:
+<details name="vragen">
+<summary>Kan ik een dier komen bezoeken?</summary>
+<p>Ja, elke namiddag tussen 14 en 17 uur, zonder afspraak.</p>
+</details>
+Dicht toont het alleen de summary; een klik (of Enter, of de spatiebalk: toetsenbord gratis inbegrepen)
+klapt open, en het element krijgt dan het attribuut open , waar je CSS op kan reageren
+( details[open] , zie 8.6). Stylen kan volop, tot en met het driehoekje ( ::marker , of list-style:
+none op de summary en een eigen pijl). Meerdere details onder elkaar zijn een FAQ zonder één regel
+script, en het name -attribuut hierboven maakt van de groep een echte accordion: één tegelijk open,
+de rest klapt vanzelf dicht.
+dialog is het venster boven alles: een element dat onzichtbaar in je HTML wacht en, eenmaal
+geopend, als modaal venster boven de pagina hangt. De focus blijft gevangen binnen het venster,
+Escape sluit, de pagina eronder staat op slot, en via het pseudo-element ::backdrop style je de
+verduisterde achtergrond. Al dat gedrag, waar libraries honderden regels voor schreven en het dan
+nog vaak fout deden voor toetsenbordgebruikers, is ingebouwd.
+Niet zo:
+<div class="overlay"></div>
+<div class="modal" style="z-index: 9999">...</div> <!-- plus forty lines of script for
+focus and escape -->
+Zo wel:
+<dialog class="info">
+<h2>Over de film</h2>
+<p>...</p>
+<form method="dialog"><button>Sluiten</button></form>
+</dialog>
+dialog.info { border: 0; border-radius: 0.5rem; padding: var(--space-l); maxwidth: 32rem; }
+dialog.info::backdrop { background-color: rgb(0 0 0 / 0.5); }
+popover ten slotte is het zwevende paneel: menu's, tooltips, meldingen. Dit patroon is wél volledig
+- declaratief: een attribuut op het paneel, een aanwijzing op de knop, klaar:MenuHome
+- Adoptie
+
+De browser regelt openen, sluiten (klik ernaast, Escape) en het bovenop alles liggen, zonder
+JavaScript en zonder z-index. Anders dan een dialog blokkeert een popover de pagina niet; het is het
+lichte broertje, precies goed voor menu's. Ook een popover heeft een ::backdrop , en de pseudoclass :popover-open selecteert het paneel terwijl het open is. Let op de standaardopmaak die de
+browser meegeeft: een popover is position: fixed , staat gecentreerd in het venster en heeft een
+rand. Wil je een paneel onder je knop, dan zet je zelf inset en margin (5.4). Hoe een popover boven
+elke z-index kan liggen, verklaart het motorkap-kader; de figuur zegt het in één beeld.
+
+Daarmee is de belofte uit 6.5 inlosbaar: het mobiele menu achter een knop, zonder JavaScript. Het
+recept combineert popover met de media queries van hoofdstuk 6, en zoals alles sinds 6.3 vertrekt het
+van het smalle scherm. In de basis bestaat de knop en is de navigatie een popover-paneel; vanaf de
+breedte waar de links naast elkaar passen, verdwijnt de knop en wordt de navigatie een gewone flexrij.
+Niet zo:
+.menu-knop { display: none; }
+@media (width < 48rem) { /* desktop first: the phone as the exception */
+.menu-knop { display: block; }
+}
+Zo wel:/* base: the phone. The button shows; the browser hides the popover until it opens. */
+nav[popover] {
+inset: 4.5rem 1rem auto; /* below the bar instead of centred in the viewport */
+margin: 0;
+width: auto;
+border: 1px solid var(--color-line);
+border-radius: 0.5rem;
+padding: var(--space-m);
+}
+@media (width >= 48rem) {
+.menu-knop { display: none; }
+nav[popover] {
+display: block; /* overrides the browser's "hidden until opened" */
+position: static;
+border: 0;
+padding: 0;
+}
+}
+Op smalle schermen doet het platform het werk: de knop opent het paneel, een klik ernaast of Escape
+sluit het. Op brede schermen negeer je het popover-gedrag door de nav gewoon te tonen. De knop is
+weg, dus niemand opent ooit het paneel, en display: block wint van de regel waarmee de browser
+een gesloten popover verbergt. Vergeet de knop zelf niet: een echte button (geen div: toetsenbord!),
+met een label dat ook zonder icoon betekenis heeft. "Menu" verslaat drie streepjes; wie per se het
+icoon wil, zet het naast het woord of geeft de knop een aria-label . Dat is het kleur-is-nooit-deenige-drager-principe van 7.8, maar dan voor iconen. Is dit het einde van JavaScript-menu's? Nee;
+complexere gevallen (submenu's, animatie-orkestratie) komen in blok 3 terug. Maar het antwoord op
+"hoe maak ik een hamburger" is voortaan: platform eerst. D8.6 is dit recept, op je eigen site.
+
+9.1:
+Een werkend formulier bestaat uit twee helften. De voorkant is wat de gebruiker ziet en invult:
+controls in HTML, gestyled met CSS, gevalideerd door de browser. De verwerking is wat er met de
+ingevulde gegevens gebeurt: een programma, op de server of straks in JavaScript, dat ze ontvangt en
+er iets mee doet. Het scharnier tussen beide is het form-element, de container waarin alle onderdelen
+leven:
+<form action="bedankt.html" method="get">
+<!-- labels and controls live here -->
+<button>Verzend</button>
+</form>
+De twee attributen beschrijven de verzending. action is het adres waar de gegevens naartoe gaan:
+een URL, zoals alles wat verwijst (hoofdstuk 1). method is de HTTP-methode, het woord uit het
+gesprek van 1.2. get plakt de gegevens zichtbaar achter de URL; dat is goed voor zoekopdrachten,
+want het resultaat kan je delen en herladen. post stuurt ze mee in het verzoek zelf, onzichtbaar in de
+adresbalk; dat is voor alles wat iets verandert of privé is. Het motorkap-kader maakt dit tastbaar. Voor
+nu volstaat de vuistregel: zoeken is get, al de rest is post.
+
+9.6:
+De browser handhaaft, maar zijn eigen opmaak van fouten is karig. Hier komt jouw CSS. Twee
+pseudo-classes lezen de toestand van een veld: :valid en :invalid matchen velden die wel of niet aan
+hun eisen voldoen. Alleen: :invalid matcht ook bij het eerste laden. Een leeg verplicht veld is
+technisch ongeldig, dus het formulier staat rood nog voor de gebruiker iets deed.
+Niet zo:
+/* red before the first keystroke */
+input:invalid { border-color: var(--color-fout); }
+Zo wel:
+/* only after the user has tried */
+input:user-invalid { border-color: var(--color-fout); }
+:user-invalid matcht pas nadat de gebruiker het veld heeft ingevuld en verlaten, of heeft geprobeerd
+te verzenden. Dat is het gedrag van een mens die helpt: wachten tot iemand klaar is, en dan zeggen
+wat er niet klopt.
+Een fout veld staat zelden alleen: het label hoort mee te kleuren, en een zin onder het veld hoort te
+zeggen wat er mis is. Daar is de tweede opvoering van :has() (5.7). Het foute veld markeert niet alleen
+zichzelf; de groep eromheen leest mee.
+
+<div class="veld">
+<label for="email">E-mailadres</label>
+<input type="email" id="email" name="email" required autocomplete="email">
+<p class="fout">Vul een volledig e-mailadres in, bvb. naam@voorbeeld.be.</p>
+</div>
+
+.fout { display: none; color: var(--color-fout); }
+input:user-invalid { border-color: var(--color-fout); border-width: 2px;
+}
+.veld:has(:user-invalid) > label { color: var(--color-fout); }
+.veld:has(:user-invalid) > .fout { display: block; }
+
+Let op de samenstelling van de markering: een kleur, én een dikkere rand, én woorden. Dat is het
+principe van 7.8, kleur is nooit de enige drager, in zijn belangrijkste toepassing. Een formulier waarin
+fouten alleen rood zijn, is voor een kleurenblinde gebruiker een raadsel. Kies je foutkleur met de
+contrastmeting van 7.8 erbij, in beide kleurenschema's, en maak er een token van: --color-fout .
+Wie :valid wil belonen met groen, doet dat met mate. Een vinkje bij een moeilijk veld helpt; een
+kerstboom van groen is ruis.
+
+
+9.7:
+Controls stylen is gewone CSS, met drie afspraken die schade voorkomen, en één moderne
+verrassing.
+Erf het lettertype. Controls krijgen van de browser een eigen letter en negeren jouw typografie. De
+correctie staat al sinds hoofdstuk 3 in je reset.css , als vierde regel (3.3):
+input, button, textarea, select {
+font: inherit; /* controls join the typography of the page */
+}
+Nu weet je waarom ze daar staat. Laat je haar weg, dan vallen je velden en knoppen typografisch uit
+de toon (F9.9).
+Ontwerp de focus, wis hem nooit. De focusring is voor wie met het toetsenbord werkt wat de
+muispijl is voor wie met de muis werkt: zonder ring weet je niet waar je bent.
+Niet zo:
+input:focus { outline: none; } /* the keyboard user is lost from here on */
+Zo wel:
+:focus-visible {
+outline: 0.2rem solid var(--color-accent);
+outline-offset: 0.2rem;
+}
+
+outline: none zonder vervanging (F9.7) staat in verbluffend veel oude tutorials en gegenereerde
+code, omdat de standaardring "lelijk" oogde. De moderne weg is de ring ontwerpen in je huisstijl, op
+:focus-visible: de slimme variant die verschijnt bij focus met het toetsenbord en wie met de muis klikt
+met rust laat. Eén regel voor de hele site. Ze bedient ook je links en knoppen buiten formulieren, en ze
+is een van de zichtbaarste kwaliteitssignalen die een site kan geven.
+Ken de grenzen van het native. Tekstvelden, textareas en buttons stylen volledig mee: randen,
+padding als klikvlak (3.7), hoeken, je tokens. Een select, een datumprikker en een kleurkiezer zijn
+widgets van de browser: hun breedte, letter en rand kan je zetten, hun binnenkant niet of nauwelijks.
+Dat aanvaard je. De moderne verrassing is accent-color: één declaratie op :root ( accent-color:
+var(--color-accent); ) kleurt checkboxes, radio buttons en schuifbalken in je huisstijl, met behoud
+van al hun gedrag. Een checkbox volledig zelf nabouwen blijft bestaan als techniek, en je zal het
+patroon herkennen in oudere code, maar sinds accent-color is het zelden nog de moeite.
+
+9.8:
+Een formulier vraagt gestructureerde invoer; een tabel toont gestructureerde uitvoer. Ze horen in
+hetzelfde hoofdstuk omdat beide staan of vallen met semantiek die een machine kan lezen. De regel
+vooraf is dezelfde als overal: een tabel is voor tabulaire data, rijen en kolommen waarvan beide assen
+betekenis dragen (een uurrooster, een prijsvergelijking, een klassement), en nooit voor layout
+(appendix C).
+<table>
+<caption>Openingsuren atelier</caption>
+<thead>
+<tr><th scope="col">Dag</th><th scope="col">Uren</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Woensdag</th><td>14 tot 18 uur</td></tr>
+<tr><th scope="row">Zaterdag</th><td>10 tot 17 uur</td></tr>
+</tbody>
+</table>
+table omvat het geheel, tr maakt een rij, th is een kop en td een cel met data; thead en tbody
+groeperen kop en inhoud. Twee plichten voor de toegankelijkheid. Een caption: de titel waarmee een
+schermlezer de tabel aankondigt. En het scope-attribuut op elke th ( col of row ), dat vastlegt
+waarover de kop gaat, zodat elke cel voorgelezen kan worden als "Woensdag, Uren: 14 tot 18 uur".
+Stylen is gewone CSS met wat je al kan: randen, padding, een zebrapatroon met :nth-child() (4.5),
+en border-collapse: collapse als vaste eerste regel tegen dubbele lijntjes. De reflex van hoofdstuk
+6 geldt hier met een eigen patroon. Een brede tabel pers je niet plat: je geeft hem een wrapper met
+overflow-x: auto , zodat hij binnen zijn kader schuift in plaats van de pagina te breken (F9.10). Het
+is de ene horizontale schuifbalk die gedoogd wordt. De zeldzamere machinerie ( colspan en
+rowspan voor samengevoegde cellen, colgroup ) staat in appendix B; herken haar, en sla haar na
+wanneer een tabel erom vraagt.
+
+
+dit zijn de html-en van de site:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/stijl.css">
+    <title>Mijn eerste pagina</title>
+</head>
+<body>
+    <header>
+        <h1>Titel van de site</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="over-mij.html">Over mij</a></li>
+                    <li><a href="hobby.html">Mijn hobby</a></li>
+                    <li><a href="boodschappen.html">Boodschappenlijst</a></li>
+                </ul>
+            </nav>
+    </header>
+    <h2>Welkom bij Web Technology!</h2>
+    <p>Dit is mijn eerste pagina.</p>
+
+    <footer>
+        <p>Noa Metzemakers</p>
+    </footer>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/stijl.css">
+    <title>Mijn hobbies</title>
+</head>
+<body>
+    <header>
+        <h1>Titel van de site</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="over-mij.html">Over mij</a></li>
+                    <li><a href="boodschappen.html">Boodschappenlijst</a></li>
+                </ul>
+            </nav>
+    </header>
+    <main>
+        <!-- unieke content van deze pagina -->
+        <h2>Hobby: Zwemmen</h2>
+        <p>Zwemmen is mijn hoofdhobby/sport sinds 2017, in de zomer van 2026 ben ik tweemaal bekroond tot Belgisch Kampioen op de 200 meter schoolslag en 400 meter wisselsag, mijn hoofddoel in het zwemmen is om deel te kunnen nemen aan de Europese-, Wereld Kampioenschappen, Olympische Spelen</p>
+        <img src="afbeeldingen/leonmarchandfoto.jpg" alt="Leon Marchand (5x Olympisch kampioen tijdens de Olympische Spelen in Parijs afgebeeld met medaille)">
+        <a href="https://www.belswim.be/nl">link website zwemmen</a>
+    </main>
+    <footer>
+        <p>Noa Metzemakers</p>
+    </footer>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/stijl.css">
+    <title>Boodschappen</title>
+</head>
+<body>
+    <header>
+        <h1>Titel van de site</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="over-mij.html">Over mij</a></li>
+                    <li><a href="hobby.html">Mijn hobby</a></li>
+                </ul>
+            </nav>
+    </header>
+    <main>
+        <nav>
+            <ul>
+                <li><a>Boodschappenlijst: </a></li>
+                <li><a href="https://www.colruyt.be/nl">Voedsel</a></li>
+                <li><a href="https://www.apple.com/">Telefonie</a></li>
+                <li><a href="https://www.prikentik.be/">Drank</a></li>
+                <li><a href="https://www.decathlon.be/nl">Sportmateriaal</a></li>
+            </ul>
+        </nav>
+        
+    </main>
+    <footer>
+        <p>Noa Metzemakers</p>
+    </footer>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/stijl.css">
+    <title>Over Mij</title>
+</head>
+<body>
+    <!-- header: is het bovenste (zienbaar) element van een webpagina waar kopteksten, logo's, zoekformuliers en andere elementen in kunnen bevatten -->
+    <!-- nav: is het navigatie-element dat navigatielinks biedt voor huidige- en andere documenten van de webpagina, de meest bekende nav-elementen zijn: menu's, inhoudsopgave en indexen   -->
+    <!-- main: bevat de belangrijkste inhoud van een (HTML-)pagina, het is het centrale gebied op de webpagina waar de 'hoofd'elementen van de pagina in komen te staan -->
+    <!-- footer: is het element dat de 'voet' van de pagina vertegenwoordigt, dat element zal in de meest bekende gevallen informatie bevatten avn de auteur van de pagina, copyrightgegevens of links naar andere documenten/webpagina's -->
+    <!-- article: is een zelfstandig element dat inhoud in zich heeft dat de rest van de pagina/document niet kan inlezen of gebruiken, het wordt meestal gebruikt voor: nieuwsberichten/artikels en blogposts -->
+    <!-- a: ofwel anchor element, maakt in zichzelf een hyperlink naar webpagina's, bestanden, (e-mail)adressen, locaties van het huidige document/web-pagina of alles waar een URL geïmplementeerd kan worden in het href veldje -->
+    <!-- img: zal een afbeelding in het document/web-pagina tonen/toevoegen -->
+
+    <header>
+        <h1>Titel van de site</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="over-mij.html">Over mij</a></li>
+                    <li><a href="hobby.html">Mijn hobby</a></li>
+                    <li><a href="boodschappen.html">Boodschappenlijst</a></li>
+                </ul>
+            </nav>
+    </header>
+
+    <h2>Noa</h2>
+    <p><strong>Studie: Toegepaste Informatica</strong></p>
+    <p><em>Waarvan ik kom: ik ben van Meerhout</em></p>
+    <h3>Wat doe ik graag:</h3>
+    <ul>
+        <li>Zwemmen</li>
+    </ul>
+    <h3>Mijn ochtend</h3>
+
+    <ol>
+            <li>Opstaan + ontbijt</li>
+            <li>Zwemmen</li>
+            <li>Naar school vertrekken<li>
+    </ol>
+
+    <footer>
+        <p>Noa Metzemakers</p>
+    </footer>
+</body>
+</html>
+
+
+
 Prompt Labo 8:
 Vul mijn css vanuit onze vorige sessie verder aan met de nieuwe/aangeleerde token eigenschappen en elementen van Labo 8:
 een consistente bewegingslaag met duur- en curvetokens, hover- en

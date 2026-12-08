@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/stijl.css">
+    <title>Contact</title>
+</head>
+<body>
+    <header>
+        <h1>Titel van de site</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="over-mij.html">Over mij</a></li>
+                <li><a href="hobby.html">Mijn hobby</a></li>
+                <li><a href="boodschappen.html">Boodschappenlijst</a></li>
+                <li><a href="contact.html" aria-current="page">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Contact</h2>
+        <p>Heb je een vraag over mijn zwemsport, mijn studie of deze site? Vul het formulier hieronder in.</p>
+
+        <!-- Let op: de verzending van dit formulier wordt nog niet verwerkt (geen server- of JavaScript-verwerking). -->
+        <form action="#" method="post" class="contact-formulier">
+            <div class="veld">
+                <label for="contact-naam">Naam</label>
+                <input type="text" id="contact-naam" name="naam" minlength="2" autocomplete="name" required>
+                <p class="fout">Vul je naam in (minstens 2 tekens).</p>
+            </div>
+
+            <div class="veld">
+                <label for="contact-email">E-mailadres</label>
+                <input type="email" id="contact-email" name="email" autocomplete="email" required>
+                <p class="fout">Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.be.</p>
+            </div>
+
+            <div class="veld">
+                <label for="contact-onderwerp">Onderwerp</label>
+                <select id="contact-onderwerp" name="onderwerp" required>
+                    <option value="">Kies een onderwerp</option>
+                    <option value="zwemmen">Zwemmen en wedstrijden</option>
+                    <option value="studie">Studie Toegepaste Informatica</option>
+                    <option value="anders">Andere vraag</option>
+                </select>
+                <p class="fout">Kies een onderwerp uit de lijst.</p>
+            </div>
+
+            <div class="veld">
+                <label for="contact-bericht">Bericht</label>
+                <textarea id="contact-bericht" name="bericht" rows="4" minlength="10" required></textarea>
+                <p class="fout">Schrijf een bericht van minstens 10 tekens.</p>
+            </div>
+
+            <div class="keuze">
+                <input type="checkbox" id="contact-akkoord" name="akkoord" value="ja" required>
+                <label for="contact-akkoord">Ik begrijp dat dit formulier nog niet automatisch wordt verwerkt.</label>
+            </div>
+
+            <button type="submit">Verstuur bericht</button>
+        </form>
+
+        <section class="tabel-sectie">
+            <h3>Vaste trainingsmomenten</h3>
+            <div class="tabel-wrapper">
+                <table>
+                    <caption>Overzicht vaste zwemblokken</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Dag</th>
+                            <th scope="col">Focus</th>
+                            <th scope="col">Periode</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Maandag</th>
+                            <td>Schoolslag &amp; techniek</td>
+                            <td>Avond</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Woensdag</th>
+                            <td>Wisselslag &amp; uithouding</td>
+                            <td>Namiddag</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Vrijdag</th>
+                            <td>Starts, keerpunten &amp; snelheid</td>
+                            <td>Avond</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Noa Metzemakers</p>
+    </footer>
+</body>
+</html>
